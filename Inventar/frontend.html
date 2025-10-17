@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wareneingang Webapplikation</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <nav class="w3-bar w3-light-grey w3-card" style="font-size: 1.3em;">
+        <a href="#information" class="w3-bar-item w3-button w3-hover-blue">Information</a>
+        <a href="#eingabebereich" class="w3-bar-item w3-button w3-hover-blue">Eingabebereich</a>
+        <a href="#ausgabebereich" class="w3-bar-item w3-button w3-hover-blue">Ausgabebereich</a>
+    </nav>
+
+    <header class="w3-container w3-blue w3-center w3-padding-32">
+        <h1>Wareneingang Webapplikation</h1>
+        <p>Rechnen Sie Ihren Warenwert einfach und effizient!</p>
+    </header>
+
+    <section id="information" class="w3-container w3-padding-32">
+        <h2>Information</h2>
+        <p>Diese Webapplikation hilft Ihnen, Ihr Wareneingang zu verwalten. Geben Sie die erforderlichen Informationen ein und klicken Sie auf den Button, um die Daten zu speichern und anzuzeigen.</p>
+        <img src="img/inventar.png" alt="Inventar Bild" class="w3-image w3-round-large" style="width: 40%;">
+    </section>
+
+    <section id="eingabebereich" class="w3-container w3-padding-32 w3-light-grey">
+        <h2>Eingabebereich</h2>
+        <form id="inventarForm" class="w3-container w3-card w3-padding-16">
+
+            <label for="itemName">Artikelname:</label>
+            <input type="text" id="itemName" name="itemName" class="w3-input w3-border" required>
+            <span id="itemNameError" class="error"></span>
+
+            <label for="itemQuantity">Menge:</label>
+            <input type="number" id="itemQuantity" name="itemQuantity" class="w3-input w3-border" required>
+            <span id="itemQuantityError" class="error"></span>
+
+            <label for="itemValue">Artikelwert:</label>
+            <input type="number" id="itemValue" name="itemValue" class="w3-input w3-border" required>
+            <span id="itemValueError" class="error"></span>
+
+            <button type="button" class="w3-button w3-blue w3-margin-top" onclick="sendData()">Senden</button>
+        </form>
+    </section>
+
+    <section id="ausgabebereich" class="w3-container w3-padding-32">
+        <h2>Ausgabebereich</h2>
+        <div id="response" class="w3-panel w3-border w3-round-large w3-padding-16"></div>
+    </section>
+
+    <section id="canvasbereich" class="w3-container w3-padding-32 w3-light-grey">
+        <h2>Warenmenge Säulendiagramm</h2>
+        <canvas id="myCanvas" width="800" height="200" class="w3-border w3-round-large"></canvas>
+    </section>
+
+</body>
+</html>
